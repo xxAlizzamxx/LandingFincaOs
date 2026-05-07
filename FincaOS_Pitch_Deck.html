@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FincaOS — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --coral:#FF6E61;--salmon:#FF9F7F;--peach:#FFBFA3;
+  --bg:#FFF8F5;--dark:#4B4B4B;--gray:#A8A8A8;--white:#FFFFFF;
+}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden}
+
+/* ═══ SLIDES ═══ */
+.slide{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;scroll-snap-align:start}
+
+/* ═══ NAV DOTS ═══ */
+.nav-dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:12px}
+.nav-dots a{width:12px;height:12px;border-radius:50%;background:var(--peach);transition:.3s;display:block}
+.nav-dots a.active{background:var(--coral);transform:scale(1.4)}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 20px 60px rgba(255,110,97,.2)}50%{box-shadow:0 20px 80px rgba(255,110,97,.4)}}
+@keyframes slidePhone{0%{opacity:1}16%{opacity:1}18%{opacity:0}20%{opacity:1}36%{opacity:1}38%{opacity:0}40%{opacity:1}56%{opacity:1}58%{opacity:0}60%{opacity:1}76%{opacity:1}78%{opacity:0}80%{opacity:1}96%{opacity:1}98%{opacity:0}100%{opacity:1}}
+@keyframes countUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.animate{opacity:0}
+.animate.visible{animation-fill-mode:both}
+.fade-up.visible{animation:fadeUp .8s ease both}
+.fade-left.visible{animation:fadeLeft .8s ease both}
+.fade-right.visible{animation:fadeRight .8s ease both}
+.scale-in.visible{animation:scaleIn .8s ease both}
+
+/* ═══ SLIDE 1 — PORTADA ═══ */
+.slide-1{background:linear-gradient(135deg,var(--peach) 0%,var(--bg) 50%,#fff 100%)}
+.slide-1::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,159,127,.3),transparent 70%)}
+.slide-1::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,191,163,.25),transparent 70%)}
+
+.s1-content{display:flex;align-items:center;gap:60px;max-width:1100px;padding:40px;z-index:1;flex-wrap:wrap;justify-content:center;width:100%}
+.s1-text{flex:1;min-width:320px}
+.s1-logo{height:120px;margin-bottom:28px;filter:drop-shadow(0 2px 8px rgba(255,110,97,.3))}
+.s1-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--dark);line-height:1.15;margin-bottom:16px}
+.s1-title span{color:var(--coral)}
+.s1-sub{font-size:1.1rem;color:var(--gray);line-height:1.6;max-width:480px;margin-bottom:32px}
+.s1-cta{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;padding:14px 32px;border-radius:50px;font-weight:600;font-size:1rem;text-decoration:none;transition:.3s;box-shadow:0 8px 30px rgba(255,110,97,.35)}
+.s1-cta:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,110,97,.5)}
+.s1-badge{display:inline-block;background:rgba(255,110,97,.1);color:var(--coral);padding:6px 16px;border-radius:20px;font-size:.8rem;font-weight:600;margin-bottom:20px;letter-spacing:.5px}
+
+/* Phone mockup */
+.phone-wrapper{position:relative;flex-shrink:0;animation:float 5s ease-in-out infinite}
+.phone{width:240px;height:480px;background:#1a1a1a;border-radius:36px;padding:8px;box-shadow:0 30px 80px rgba(0,0,0,.2);position:relative;animation:pulse 4s ease-in-out infinite}
+.phone-screen{width:100%;height:100%;border-radius:28px;overflow:hidden;position:relative;background:var(--bg)}
+.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:22px;background:#1a1a1a;border-radius:0 0 16px 16px;z-index:10}
+.phone-screen img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .8s ease}
+.phone-screen img.phone-active{opacity:1}
+
+/* ═══ SLIDE 2 — PROBLEMA ═══ */
+.slide-2{background:var(--bg)}
+.s2-content{max-width:1100px;padding:60px 40px;width:100%}
+.s2-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:var(--dark);text-align:center;margin-bottom:48px}
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-bottom:40px}
+.pain-card{background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid #f0eded;transition:.3s}
+.pain-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.pain-icon{width:48px;height:48px;border-radius:12px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:24px;color:var(--gray)}
+.pain-card h3{font-size:.95rem;font-weight:600;color:var(--dark);margin-bottom:8px}
+.pain-card p{font-size:.85rem;color:var(--gray);line-height:1.5}
+.stat-banner{background:var(--coral);border-radius:16px;padding:24px 32px;text-align:center;color:#fff}
+.stat-banner p{font-size:clamp(.9rem,2vw,1.15rem);font-weight:500;line-height:1.5}
+.stat-banner strong{font-weight:700}
+
+/* ═══ SLIDE 3 — SOLUCIÓN ═══ */
+.slide-3{background:var(--bg)}
+.s3-content{max-width:1200px;padding:50px 40px;width:100%}
+.s3-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--dark);text-align:center;margin-bottom:40px}
+.s3-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:800px){.s3-cols{grid-template-columns:1fr}}
+
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mod-card{background:#fff;border-radius:14px;padding:18px 16px;box-shadow:0 2px 12px rgba(0,0,0,.05);border:1px solid #f0eded;transition:.3s}
+.mod-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.mod-icon{font-size:20px;margin-bottom:8px}
+.mod-card h4{font-size:.82rem;font-weight:700;color:var(--coral);margin-bottom:4px}
+.mod-card p{font-size:.72rem;color:var(--gray);line-height:1.4}
+
+.ia-panel{background:linear-gradient(160deg,rgba(255,191,163,.3),rgba(255,248,245,.8));border-radius:20px;padding:28px 24px;border:1px solid rgba(255,110,97,.15)}
+.ia-panel h3{color:var(--coral);font-size:1.15rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.ia-item{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
+.ia-dot{width:28px;height:28px;border-radius:8px;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+.ia-item h4{font-size:.82rem;font-weight:600;color:var(--dark);margin-bottom:2px}
+.ia-item p{font-size:.72rem;color:var(--gray);line-height:1.4}
+
+/* ═══ SLIDE 4 — IMPACTO ═══ */
+.slide-4{background:linear-gradient(160deg,var(--bg) 30%,var(--peach) 100%)}
+.s4-content{max-width:1100px;padding:60px 40px;width:100%;text-align:center}
+.s4-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:var(--dark);margin-bottom:48px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:48px}
+.metric-card{background:#fff;border-radius:20px;padding:32px 20px;box-shadow:0 8px 30px rgba(0,0,0,.07);transition:.3s}
+.metric-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.metric-num{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;color:var(--coral);line-height:1}
+.metric-label{font-size:.85rem;color:var(--gray);margin-top:8px;line-height:1.4}
+.cta-box{display:inline-flex;flex-direction:column;align-items:center;gap:12px}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;padding:18px 48px;border-radius:50px;font-weight:700;font-size:1.15rem;text-decoration:none;transition:.3s;box-shadow:0 10px 40px rgba(255,110,97,.35);border:none;cursor:pointer}
+.cta-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 50px rgba(255,110,97,.5)}
+.cta-sub{font-size:.85rem;color:var(--gray)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .s1-content{flex-direction:column;text-align:center;gap:40px}
+  .s1-sub{margin:0 auto 32px}
+  .phone{width:180px;height:360px}
+  .nav-dots{right:12px}
+}
+@media(min-width:901px){
+  .slide-1{overflow:hidden}
+  .s1-content{flex-wrap:nowrap}
+  .s1-text{flex:1 1 55%}
+  .phone-wrapper{flex:0 0 auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav dots -->
+<nav class="nav-dots">
+  <a href="#slide1" class="active" data-slide="0"></a>
+  <a href="#slide2" data-slide="1"></a>
+  <a href="#slide3" data-slide="2"></a>
+  <a href="#slide4" data-slide="3"></a>
+</nav>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 1 — PORTADA -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide slide-1" id="slide1">
+  <div class="s1-content">
+    <div class="s1-text">
+      <img src="public/Logo sin bg.png" alt="FincaOS" class="s1-logo animate fade-up">
+      <div class="s1-badge animate fade-up" style="animation-delay:.1s">TECHNOLOGY &middot; COMMUNITY &middot; GOVERNANCE</div>
+      <h1 class="s1-title animate fade-up" style="animation-delay:.2s">Tu comunidad,<br><span>en la palma de tu mano</span></h1>
+      <p class="s1-sub animate fade-up" style="animation-delay:.35s">La plataforma inteligente con IA para administradores y vecinos de propiedad horizontal.</p>
+      <a href="#slide3" class="s1-cta animate fade-up" style="animation-delay:.5s">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Descubre FincaOS
+      </a>
+    </div>
+    <div class="phone-wrapper animate scale-in" style="animation-delay:.4s">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <!-- 6 screenshots — carousel -->
+          <img src="screenshots/inicio.jpg" alt="Inicio" class="phone-active" data-index="0">
+          <img src="screenshots/comunidad.jpg" alt="Comunidad" data-index="1">
+          <img src="screenshots/vecino-virtual.jpg" alt="Vecino Virtual" data-index="2">
+          <img src="screenshots/panel-admin.jpg" alt="Panel Admin" data-index="3">
+          <img src="screenshots/nueva-incidencia.jpg" alt="Nueva Incidencia" data-index="4">
+          <img src="screenshots/reportar.jpg" alt="Reportar Incidencia" data-index="5">
+        </div>
+      </div>
+      <!-- Carousel dots -->
+      <div style="display:flex;justify-content:center;gap:6px;margin-top:16px">
+        <span class="carousel-dot" data-ci="0" style="width:8px;height:8px;border-radius:50%;background:var(--coral);transition:.3s"></span>
+        <span class="carousel-dot" data-ci="1" style="width:8px;height:8px;border-radius:50%;background:var(--peach);transition:.3s"></span>
+        <span class="carousel-dot" data-ci="2" style="width:8px;height:8px;border-radius:50%;background:var(--peach);transition:.3s"></span>
+        <span class="carousel-dot" data-ci="3" style="width:8px;height:8px;border-radius:50%;background:var(--peach);transition:.3s"></span>
+        <span class="carousel-dot" data-ci="4" style="width:8px;height:8px;border-radius:50%;background:var(--peach);transition:.3s"></span>
+        <span class="carousel-dot" data-ci="5" style="width:8px;height:8px;border-radius:50%;background:var(--peach);transition:.3s"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 2 — EL PROBLEMA -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide slide-2" id="slide2">
+  <div class="s2-content">
+    <h2 class="s2-title animate fade-up">La gesti&oacute;n comunitaria<br>est&aacute; <span style="color:var(--coral)">rota</span></h2>
+    <div class="pain-grid">
+      <div class="pain-card animate fade-up" style="animation-delay:.1s">
+        <div class="pain-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="9" x2="15" y2="15" stroke="#ccc" stroke-width="2"/><line x1="15" y1="9" x2="9" y2="15" stroke="#ccc" stroke-width="2"/></svg>
+        </div>
+        <h3>Incidencias perdidas</h3>
+        <p>Se pierden en grupos de WhatsApp entre stickers y mensajes de buenos d&iacute;as. Nadie las resuelve.</p>
+      </div>
+      <div class="pain-card animate fade-up" style="animation-delay:.2s">
+        <div class="pain-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><line x1="12" y1="12" x2="12" y2="12"/></svg>
+        </div>
+        <h3>Conflictos sin mediaci&oacute;n</h3>
+        <p>Los conflictos vecinales escalan sin control y terminan en juzgados. Sin mediaci&oacute;n profesional.</p>
+      </div>
+      <div class="pain-card animate fade-up" style="animation-delay:.3s">
+        <div class="pain-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><line x1="4" y1="4" x2="20" y2="20" stroke="#ccc" stroke-width="2"/></svg>
+        </div>
+        <h3>Cuotas opacas</h3>
+        <p>Cuotas impagadas, cobros con Excel, y cero transparencia financiera. Nadie sabe ad&oacute;nde va el dinero.</p>
+      </div>
+      <div class="pain-card animate fade-up" style="animation-delay:.4s">
+        <div class="pain-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Administradores saturados</h3>
+        <p>Gestionan todo con correos, carpetas f&iacute;sicas y llamadas. Herramientas del siglo pasado.</p>
+      </div>
+    </div>
+    <div class="stat-banner animate fade-up" style="animation-delay:.5s">
+      <p><strong>El 73% de los vecinos espa&ntilde;oles</strong> est&aacute;n insatisfechos con la gesti&oacute;n de su comunidad &mdash; <em>OCU, 2024</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 3 — LA SOLUCIÓN + IA -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide slide-3" id="slide3">
+  <div class="s3-content">
+    <h2 class="s3-title animate fade-up">FincaOS: Todo tu edificio en una app <span style="color:var(--coral)">con IA</span></h2>
+    <div class="s3-cols">
+      <!-- Módulos -->
+      <div class="animate fade-left" style="animation-delay:.15s">
+        <h3 style="font-size:.9rem;font-weight:700;color:var(--dark);margin-bottom:16px">6 M&oacute;dulos integrados</h3>
+        <div class="mod-grid">
+          <div class="mod-card"><div class="mod-icon">&#9888;&#65039;</div><h4>Incidencias inteligentes</h4><p>Reporta con una foto y la IA clasifica, prioriza y cotiza.</p></div>
+          <div class="mod-card"><div class="mod-icon">&#9878;&#65039;</div><h4>Mediaciones con IA</h4><p>Resoluci&oacute;n autom&aacute;tica + chat en tiempo real con evidencias.</p></div>
+          <div class="mod-card"><div class="mod-icon">&#9745;&#65039;</div><h4>Votaciones digitales</h4><p>Con coeficientes de participaci&oacute;n reales.</p></div>
+          <div class="mod-card"><div class="mod-icon">&#128179;</div><h4>Cuotas y pagos</h4><p>Stripe integrado. Un click y listo.</p></div>
+          <div class="mod-card"><div class="mod-icon">&#128227;</div><h4>Tabl&oacute;n + push</h4><p>Anuncios que llegan al instante a todos los vecinos.</p></div>
+          <div class="mod-card"><div class="mod-icon">&#128202;</div><h4>Panel admin</h4><p>Anal&iacute;ticas, alertas y ranking de proveedores.</p></div>
+        </div>
+      </div>
+      <!-- IA Panel -->
+      <div class="ia-panel animate fade-right" style="animation-delay:.3s">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--coral)" stroke="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          La IA de FincaOS
+        </h3>
+        <div class="ia-item"><div class="ia-dot">1</div><div><h4>Clasificaci&oacute;n autom&aacute;tica</h4><p>El vecino escribe texto libre y la IA (Gemini) extrae categor&iacute;a, ubicaci&oacute;n y nivel de urgencia al instante.</p></div></div>
+        <div class="ia-item"><div class="ia-dot">2</div><div><h4>Cotizaci&oacute;n instant&aacute;nea</h4><p>Estima el coste de reparaci&oacute;n con precios reales del mercado espa&ntilde;ol, IVA incluido.</p></div></div>
+        <div class="ia-item"><div class="ia-dot">3</div><div><h4>Mediador virtual</h4><p>Analiza conflictos citando la Ley de Propiedad Horizontal. Si no se resuelve en 48h, escala a mediador humano con chat y evidencias.</p></div></div>
+        <div class="ia-item"><div class="ia-dot">4</div><div><h4>Alertas predictivas</h4><p>Detecta patrones (5+ incidencias iguales en 30 d&iacute;as) y avisa antes de que el problema se agrave.</p></div></div>
+        <div class="ia-item"><div class="ia-dot">5</div><div><h4>Consultor normativo</h4><p>Responde sobre LPH, C&oacute;digo Civil y RGPD citando art&iacute;culos, en lenguaje que cualquier vecino entiende.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 4 — IMPACTO -->
+<!-- ════════════════════════════════════════════ -->
+<section class="slide slide-4" id="slide4">
+  <div class="s4-content">
+    <h2 class="s4-title animate fade-up">Resultados que <span style="color:var(--coral)">hablan solos</span></h2>
+    <div class="metrics">
+      <div class="metric-card animate fade-up" style="animation-delay:.1s"><div class="metric-num">85%</div><div class="metric-label">reducci&oacute;n en tiempo de resoluci&oacute;n de incidencias</div></div>
+      <div class="metric-card animate fade-up" style="animation-delay:.2s"><div class="metric-num">3x</div><div class="metric-label">m&aacute;s participaci&oacute;n en votaciones vs. junta presencial</div></div>
+      <div class="metric-card animate fade-up" style="animation-delay:.3s"><div class="metric-num">60%</div><div class="metric-label">menos conflictos vecinales gracias a mediaci&oacute;n IA</div></div>
+      <div class="metric-card animate fade-up" style="animation-delay:.4s"><div class="metric-num">79&euro;<span style="font-size:.5em;font-weight:400">/mes</span></div><div class="metric-label">por comunidad &mdash; Plan Pro a 149&euro; con IA avanzada</div></div>
+    </div>
+    <div class="cta-box animate fade-up" style="animation-delay:.55s">
+      <button class="cta-btn" onclick="window.open('https://finca-os-trojan-horse.vercel.app/','_blank')">
+        Transforma tu comunidad hoy
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <span class="cta-sub">finca-os-trojan-horse.vercel.app &mdash; Sin descargas, funciona desde el navegador</span>
+    </div>
+  </div>
+</section>
+
+<script>
+// ═══ Intersection Observer for scroll animations ═══
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+// ═══ Nav dots active state ═══
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.nav-dots a');
+const slideObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = [...slides].indexOf(e.target);
+      dots.forEach((d, di) => d.classList.toggle('active', di === i));
+    }
+  });
+}, { threshold: 0.5 });
+slides.forEach(s => slideObserver.observe(s));
+
+// ═══ Phone carousel ═══
+const phoneImgs = document.querySelectorAll('.phone-screen img');
+const carouselDots = document.querySelectorAll('.carousel-dot');
+let current = 0;
+setInterval(() => {
+  phoneImgs[current].classList.remove('phone-active');
+  carouselDots[current].style.background = 'var(--peach)';
+  current = (current + 1) % phoneImgs.length;
+  phoneImgs[current].classList.add('phone-active');
+  carouselDots[current].style.background = 'var(--coral)';
+}, 3000);
+</script>
+
+</body>
+</html>
